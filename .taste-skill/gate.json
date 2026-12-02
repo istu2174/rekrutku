@@ -1,9 +1,9 @@
 {
  "start": "2026-12-02T11:32:02.242Z",
- "round": 0,
+ "round": 2,
  "idle": 0,
  "errors": 0,
- "status": "active",
+ "status": "pass",
  "history": [
   {
    "at": "2026-12-02T11:33:14.840Z",
@@ -60,6 +60,33 @@
    "decision": "allow",
    "reason": "no page was found in D:\\agent ai\\rekrutku; told once, stop allowed",
    "stopHookActive": false
+  },
+  {
+   "at": "2026-12-02T12:40:39.552Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 4,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-02T12:43:20.599Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 2,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-02T12:54:09.282Z",
+   "mode": "manual",
+   "status": "pass",
+   "fails": 0,
+   "round": 2,
+   "reused": false,
+   "stopHookActive": false
   }
  ],
  "max": 3,
@@ -68,9 +95,446 @@
   "dir": "D:\\agent ai\\rekrutku",
   "kind": "software",
   "start": "2026-12-02T11:32:02.242Z",
-  "by": "start.mjs"
+  "by": "start.mjs",
+  "url": "http://localhost:3100/",
+  "category": "rekrutmen dengan AI untuk UMKM",
+  "primary": "Coba akun demo"
  },
  "setupTold": true,
  "session": "6c2f4445-5942-4d1e-8ca0-c21638fa68b5",
- "at": "2026-12-02T11:33:14.841Z"
+ "at": "2026-12-02T12:54:09.283Z",
+ "manual": true,
+ "roundKey": "45f7e966eed141b6:dda06906",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "5f75c0a316dca299",
+ "page": "http://localhost:3100/",
+ "found": {
+  "fails": [
+   {
+    "check": "copy-headings",
+    "where": "div.wrap > div.grid > article.card.card--row:nth-of-type(1) > h3 \"Pasang lowongan\"",
+    "msg": "\"Pasang lowongan\" names no product, part, place or section (13 headings like it; at most one brand line per page) (and 12 more like it: \"Bagikan link lamaran\", \"Baca skor dan alasannya\", \"AI menilai pengalaman, b\", \"Yang dinilai\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "div.wrap > div.grid > article.card.card--row:nth-of-type(1) > h3 \"Pasang lowongan\""
+    ]
+   },
+   {
+    "check": "off-grid",
+    "where": "div.closing__links > div.grid > div.span-4.stack-4 > a.footer__mark \"R Rekrutku\"",
+    "msg": "left edge at 45px, 21px off the page margin at 24px (71 elements, like p.footer__lede)",
+    "fix": "move it onto the page margin, or the column edge its section uses",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "off-grid"
+    ],
+    "wheres": [
+     "div.closing__links > div.grid > div.span-4.stack-4 > a.footer__mark \"R Rekrutku\""
+    ]
+   },
+   {
+    "check": "hero-lines",
+    "where": "section.hero h1",
+    "msg": "the check fills the h1 to 34 characters (this hero's maxChars in heroes.json), not the page's own: it takes 4 lines at 1440, 3 at most",
+    "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "hero-lines"
+    ],
+    "wheres": [
+     "section.hero h1"
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "nav",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo \"R Rekrutku\"",
+    "msg": "the nav is lopsided: its first item starts 6px inside the content's edge (80px), while its last ends on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#fitur \"Papan kandidat yang bergerak sendiri. An\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-buttons",
+    "where": "div.wrap.nav__bar > div.nav__actions > form.demo-form > button.btn.btn--primary \"Coba akun demo\"",
+    "msg": "\"Coba akun demo\" does not start with a verb (book, buy, try, start, get, see...)",
+    "fix": "label buttons with a verb and what the visitor gets (\"Book a room\", \"Start free trial\")",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#faq / footer#contact",
+    "msg": "270px between these sections, +29% against the median 209px of gaps at a change of ground",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > a.nav__link \"Daftar gratis\"",
+    "msg": "\"Daftar gratis\" goes to /daftar, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "links",
+    "where": "div.span-2.footer__col:nth-of-type(4) > ul > li:nth-of-type(1) > a \"Masuk\"",
+    "msg": "\"Masuk\" goes to /masuk, which does not exist here",
+    "fix": "point every link at a real section, page or file",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > a.nav__logo \"R Rekrutku\"",
+    "msg": "\"R Rekrutku\" opens a section headed \"Rekrutmen dengan AI untuk UMKM\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(1) > a:nth-of-type(2) \"Fitur papanDrag, catatan, pembaruan otom\"",
+    "msg": "\"Fitur papanDrag, catatan, pembaruan otom\" opens a section headed \"Papan kandidat yang bergerak sendiri. Anda tinggal\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(1) \"Link lamaranUnggah CV tanpa membuat akun\"",
+    "msg": "\"Link lamaranUnggah CV tanpa membuat akun\" opens a section headed \"Mulai menyaring dalam 3 langkah\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.nav__menu > div.wrap.grid > div.menu-col.span-3:nth-of-type(2) > a:nth-of-type(2) \"Penilaian AIYang dinilai dan yang diabai\"",
+    "msg": "\"Penilaian AIYang dinilai dan yang diabai\" opens a section headed \"AI menilai pengalaman, bukan nama\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(2) > a.nav__link \"Cara kerja\"",
+    "msg": "\"Cara kerja\" opens a section headed \"Mulai menyaring dalam 3 langkah\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(3) > a.nav__link \"Penilaian\"",
+    "msg": "\"Penilaian\" opens a section headed \"AI menilai pengalaman, bukan nama\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(4) > a.nav__link \"Fitur\"",
+    "msg": "\"Fitur\" opens a section headed \"Papan kandidat yang bergerak sendiri. Anda tinggal\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-labels",
+    "where": "div.wrap.nav__bar > nav.nav__links > div.nav__item:nth-of-type(5) > a.nav__link \"Tanya\"",
+    "msg": "\"Tanya\" opens a section headed \"Pertanyaan\"",
+    "fix": "name each nav link after the heading of the section it opens",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "div.wrap.nav__bar > div.nav__actions > form.demo-form > button.btn.btn--primary \"Coba akun demo\"",
+    "msg": "its label sits 18px off-centre (25px of room at the left, 43px at the right)",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fake-button",
+    "where": "div.stage.stage--fade-b > div.at-rise.fit > div.rk-box.mini > span.pc-toast.rk-box \"Catatan disimpan\"",
+    "msg": "\"Catatan disimpan\" looks like a button (soft, fill #c6f432, outline #0b1033) but is not a link or a button",
+    "fix": "make it a real link or button, or drop its button look",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.ui.ui-panel > div.rk-row:nth-of-type(9) > div > small \"Frontend Developer · bootcamp\"",
+    "msg": "a line of div.ui.ui-panel fades out under its edge (\"Frontend Developer · b\"): drawn at a fraction of #454b73 on #f3f5ff, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "h1#hero-h \"Rekrutmen dengan AI untuk UMKM\"",
+    "msg": "a headline of 5 words on 4 lines at 49.9px: a paragraph set in display type",
+    "fix": "cut the heading to one short line (2 to 12 words) and move the rest into the text under it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-length",
+    "where": "section#faq \"Pertanyaan\"",
+    "msg": "1 section over 90 words a screen outside the UI mocks (\"Pertanyaan\" 97); 60 words a screen across the page (417 words in 7 screens): a tech page says it in about 80 or fewer",
+    "fix": "cut every section to its heading, one line and the product UI: the UI says the rest; no second paragraph, no list of feature sentences",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "nav-current",
+    "where": "header.nav.nav--centre",
+    "msg": "the nav stays on screen with 5 links to the page's sections, but never marks the one you are in (no link changes as the page scrolls)",
+    "fix": "mark the link of the section on screen (a colour, a weight or a line under it) as the visitor scrolls",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "skip-link",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > a.skip-link:nth-of-type(1) \"Langsung ke isi\"",
+    "msg": "the first Tab stop is \"Langsung ke isi\", not a skip link: a keyboard user tabs through the whole nav on every visit",
+    "fix": "add the starter's skip link as the header's first child: <a class=\"skip-link\" href=\"#top\">Skip to content</a>",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "div.wrap.nav__bar > div.nav__actions > form.demo-form > button.btn.btn--primary \"coba akun demo\"",
+    "msg": "\"coba akun demo\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "form-fields",
+    "where": "header.nav.nav--centre > div.wrap.nav__bar > div.nav__actions > form.demo-form",
+    "msg": "the form has no status line (role=\"status\"): sending, sent and errors are never read out",
+    "fix": "give each field its type, autocomplete and inputmode, never block paste or disable the button before a submit, and add the status line (references/system.md, Forms)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "form-fields",
+    "where": "div.wrap > div.hero-text.grid > div.span-3.start-10:nth-of-type(3) > form.demo-form",
+    "msg": "the form has no status line (role=\"status\"): sending, sent and errors are never read out",
+    "fix": "give each field its type, autocomplete and inputmode, never block paste or disable the button before a submit, and add the status line (references/system.md, Forms)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "form-fields",
+    "where": "footer#contact > div.wrap > div.closing__cta.close--type:nth-of-type(1) > form.demo-form",
+    "msg": "the form has no status line (role=\"status\"): sending, sent and errors are never read out",
+    "fix": "give each field its type, autocomplete and inputmode, never block paste or disable the button before a submit, and add the status line (references/system.md, Forms)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#fitur / section#faq",
+    "msg": "564px of air between the content of these two sections: 128-480px (64-600px WARN) (SR-3)",
+    "fix": "keep 128-480px of air between the content of neighbouring sections (112-420px on a phone): the sections' padding (--padt, --padb)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-air",
+    "where": "section#fitur \"Papan kandidat yang bergerak sendiri. An\"",
+    "msg": "screen group 2 of this two-screen section fills 37% of a screen: 40% or more (25% WARN) (SR-3)",
+    "fix": "fill the section to 55%: more content, a picture or a background layer, or merge it into the section above as its last block",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#cara \"Mulai menyaring dalam 3 langkah\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "orphan",
+    "where": "div.grid.grid--top > div.span-5.stack-4 > ul.tools > li:nth-of-type(1) \"Claude, penilai CV\"",
+    "msg": "its last line holds only \"CV\" (and 1 more like it: \"Next.js, aplikasi web\")",
+    "fix": "rebalance the text (text-wrap: pretty, or a shorter line) so the last line holds more than one short word",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fold-cut",
+    "where": "div.hero-text.grid > div.span-3.start-10 > form.demo-form > button.btn.btn--primary \"Coba akun demo\"",
+    "msg": "the hero's button \"Coba akun demo\" is cut by the bottom of the first screen (20px of its 56px below the fold)",
+    "fix": "size the hero so the heading ends above the fold, or starts below it",
+    "widths": [
+     320
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "copy-stat-strip",
+    "msg": "stat strip x2",
+    "fix": "a strip only of figures the brief gives (a price, hours, a count); otherwise put each number in the sentence it proves, or leave it out (references/copy-tells.md)",
+    "widths": [],
+    "from": "copy",
+    "where": "copy x2: \"62 / 55 / 86 / 78 / 9...\", \"29 / 12 / 3\"",
+    "exact": false
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 118,
+   "layout": 4
+  }
+ },
+ "open": [],
+ "waived": [
+  {
+   "check": "copy-headings",
+   "where": "div.wrap > div.grid > article.card.card--row:nth-of-type(1) > h3 \"Pasang lowongan\"",
+   "msg": "\"Pasang lowongan\" names no product, part, place or section (13 headings like it; at most one brand line per page) (and 12 more like it: \"Bagikan link lamaran\", \"Baca skor dan alasannya\", \"AI menilai pengalaman, b\", \"Yang dinilai\", ...)",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "div.wrap > div.grid > article.card.card--row:nth-of-type(1) > h3 \"Pasang lowongan\""
+   ],
+   "reason": "The page is in Indonesian; every heading names a thing in Indonesian (lowongan, link lamaran, skor, papan kandidat, catatan HRD, CV) but the checker's noun list is English."
+  },
+  {
+   "check": "off-grid",
+   "where": "div.closing__links > div.grid > div.span-4.stack-4 > a.footer__mark \"R Rekrutku\"",
+   "msg": "left edge at 45px, 21px off the page margin at 24px (71 elements, like p.footer__lede)",
+   "fix": "move it onto the page margin, or the column edge its section uses",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "off-grid"
+   ],
+   "wheres": [
+    "div.closing__links > div.grid > div.span-4.stack-4 > a.footer__mark \"R Rekrutku\""
+   ],
+   "reason": "The mark tile starts on the 24px margin (measured x 24 at 375 and 390); the checker skips the aria-hidden tile and measures the name text after it."
+  },
+  {
+   "check": "hero-lines",
+   "where": "section.hero h1",
+   "msg": "the check fills the h1 to 34 characters (this hero's maxChars in heroes.json), not the page's own: it takes 4 lines at 1440, 3 at most",
+   "fix": "the check fills the h1 to this hero's maxChars, not your own: take the next type pairing the deal printed (start.mjs); when the h1 is final and fits, waive it (target: section.hero h1)",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "hero-lines"
+   ],
+   "wheres": [
+    "section.hero h1"
+   ],
+   "reason": "The h1 is final (31 characters) and sits on three lines at 1440 and two at 390 in the client's Archivo Expanded; only the 34-character stress fill takes a fourth line."
+  }
+ ],
+ "warnCount": 31
 }

@@ -1,9 +1,16 @@
 {
-  "palettes": [],
-  "types": [],
-  "dealt": [
-    "funnel",
-    "chivo",
-    "outfit"
-  ]
+ "palettes": [],
+ "types": [],
+ "dealt": [
+  "funnel",
+  "chivo",
+  "outfit"
+ ],
+ "moments": [
+  {
+   "id": "liquid-type",
+   "at": "2026-12-02T12:19:52.658Z",
+   "seed": "0daa2f98"
+  }
+ ]
 }

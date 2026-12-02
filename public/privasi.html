@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="id" data-type="software" data-radius="soft" data-ground="sage" data-buttons="arrow" data-motion>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privasi: data yang disimpan Rekrutku</title>
+<meta name="description" content="Data apa yang disimpan Rekrutku, siapa yang memprosesnya, dan kapan data itu dihapus.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Privasi Rekrutku">
+<meta property="og:description" content="Satu link lamaran, skor AI untuk setiap CV, dan papan kandidat yang bergerak sendiri.">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f3f5ff">
+<!-- <link rel="canonical" href="https://[domain Rekrutku]/"> : diisi setelah domain Vercel tetap -->
+<meta name="site-kind" content="software">
+<meta name="page-type" content="software">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<!-- palette and type: the client's own brand (Kobalt & Lime, Archivo Expanded), via start.mjs brand -->
+<style>
+:root {
+  --p-bg: #f3f5ff; --p-surface: #ffffff; --p-ink: #0b1033; --p-muted: #5a6088;
+  --p-accent: #2140ff; --p-accent-ink: #f3f5ff; --p-action: #2140ff; --p-action-ink: #f3f5ff;
+  --p-inv-bg: #0b1033; --p-inv-surface: #171e40; --p-inv-ink: #f3f5ff; --p-inv-muted: #9096ad;
+  --p-inv-accent: #f3f5ff; --p-inv-accent-ink: #0b1033; --p-inv-action: #f3f5ff; --p-inv-action-ink: #0b1033;
+  --font-display: "Archivo", system-ui, sans-serif;
+  --font-text: "Archivo", system-ui, sans-serif;
+  --font-mono: "DM Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --display-stretch: 125%;
+  --ly-scale: 0.96;
+}
+</style>
+<link rel="stylesheet" href="assets/ui/base.css">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script src="assets/backgrounds/backgrounds.js"></script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<style>.legal p, .legal li { max-width: 62ch; } .legal h2 { margin-top: var(--s-7); font-size: var(--t-h3); } .legal ul { padding-left: 1.2em; display: grid; gap: var(--s-2); }</style>
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top">Langsung ke isi</a>
+    <a class="nav__logo" href="/"><span class="mark mark--initial" aria-hidden="true">R</span>Rekrutku</a>
+    <div class="nav__actions"><a class="btn btn--secondary" href="/">Kembali ke beranda</a></div>
+  </div>
+</header>
+<main id="top">
+  <section class="section legal" style="height: auto; min-height: 100svh">
+    <div class="wrap stack-4">
+      <h1>Privasi</h1>
+      <p class="t-lead">Rekrutku adalah proyek portofolio, bukan layanan komersial. Halaman ini menjelaskan data yang disimpan dan apa yang terjadi padanya.</p>
+      <h2>Data yang disimpan</h2>
+      <ul>
+        <li>Akun HRD: email, password (disimpan dalam bentuk hash oleh Supabase Auth), dan nama perusahaan.</li>
+        <li>Lowongan: judul, lokasi, tipe kerja, deskripsi, dan syarat.</li>
+        <li>Pelamar: nama, email, nomor HP bila diisi, file CV PDF, hasil analisis AI, tahap rekrutmen, dan catatan HRD.</li>
+        <li>Alamat IP pelamar tidak disimpan. Yang disimpan hanya hash-nya, untuk membatasi 3 lamaran per hari.</li>
+      </ul>
+      <h2>Siapa yang memproses CV</h2>
+      <p>Isi CV dikirim ke Claude API milik Anthropic untuk dinilai terhadap syarat lowongan. Data dan file disimpan di Supabase. Aplikasi berjalan di Vercel.</p>
+      <h2>Kapan data dihapus</h2>
+      <p>Data pelamar dan file CV-nya dihapus otomatis 30 hari setelah lamaran masuk. HRD juga bisa menghapus kandidat kapan saja dari papan. Data di akun demo direset setiap malam.</p>
+      <h2>Akun demo</h2>
+      <p>Lamaran yang dikirim ke lowongan demo tampil di papan demo sebagai "Pelamar #N": nama, email, nomor HP, dan CV-nya disembunyikan dari pengunjung lain. Hasil analisisnya hanya bisa dilihat lewat link pribadi yang diberikan setelah melamar.</p>
+    </div>
+  </section>
+</main>
+<footer class="footer closing footer--dark ground-inverse" style="height: auto">
+  <div class="wrap">
+    <div class="closing__links">
+      <div class="footer__legal"><span>&copy; 2026 Rekrutku &nbsp; Proyek portofolio, bukan layanan komersial.</span></div>
+    </div>
+  </div>
+</footer>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+</body>
+</html>

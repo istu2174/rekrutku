@@ -44,3 +44,6 @@ next-env.d.ts
 .superpowers/
 .taste-skill/chrome-*
 !.env.example
+.taste-skill/*.txt
+.taste-skill/shots/
+.taste-skill/gate/

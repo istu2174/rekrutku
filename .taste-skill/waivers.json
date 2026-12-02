@@ -1,0 +1,17 @@
+[
+  {
+    "check": "copy-headings",
+    "target": "Pasang lowongan",
+    "reason": "The page is in Indonesian; every heading names a thing in Indonesian (lowongan, link lamaran, skor, papan kandidat, catatan HRD, CV) but the checker's noun list is English."
+  },
+  {
+    "check": "off-grid",
+    "target": "a.footer__mark",
+    "reason": "The mark tile starts on the 24px margin (measured x 24 at 375 and 390); the checker skips the aria-hidden tile and measures the name text after it."
+  },
+  {
+    "check": "hero-lines",
+    "target": "section.hero h1",
+    "reason": "The h1 is final (31 characters) and sits on three lines at 1440 and two at 390 in the client's Archivo Expanded; only the 34-character stress fill takes a fourth line."
+  }
+]
