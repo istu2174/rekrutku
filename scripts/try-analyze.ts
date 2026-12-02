@@ -7,12 +7,11 @@ loadEnvConfig(process.cwd());
 const file = process.argv[2];
 if (!file) throw new Error("Usage: tsx scripts/try-analyze.ts <file.pdf>");
 
-const result = await analyzeCv({
+analyzeCv({
   pdf: readFileSync(file),
   job: {
     title: "Frontend Developer",
     description: "Membangun dan merawat aplikasi web kasir untuk UMKM.",
     requirements: ["Minimal 2 tahun pengalaman React", "Paham REST API", "Terbiasa Git"],
   },
-});
-console.log(JSON.stringify(result, null, 2));
+}).then((result) => console.log(JSON.stringify(result, null, 2)));
