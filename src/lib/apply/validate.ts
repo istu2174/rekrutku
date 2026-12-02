@@ -1,4 +1,5 @@
-export const MAX_CV_BYTES = 5_242_880;
+// Vercel functions accept request bodies up to 4.5 MB, so the CV limit sits below that.
+export const MAX_CV_BYTES = 4_194_304;
 
 export type ApplicationInput = {
   name: string;
@@ -29,7 +30,7 @@ export function validateApplication(input: ApplicationInput): ValidationResult {
   if (input.phone?.trim() && !PHONE.test(input.phone.trim()))
     return { ok: false, field: "phone", message: "Nomor HP hanya boleh berisi angka." };
   if (!input.file) return { ok: false, field: "file", message: "Unggah CV kamu dalam format PDF." };
-  if (input.file.size > MAX_CV_BYTES) return { ok: false, field: "file", message: "Ukuran CV maksimal 5 MB." };
+  if (input.file.size > MAX_CV_BYTES) return { ok: false, field: "file", message: "Ukuran CV maksimal 4 MB." };
   if (!isPdf(input.file.head)) return { ok: false, field: "file", message: "CV harus berupa file PDF." };
   if (!input.consent) return { ok: false, field: "consent", message: "Centang persetujuan dulu sebelum mengirim." };
   return { ok: true };

@@ -7,12 +7,12 @@ test("accepts a complete application", () => {
   expect(validateApplication(ok)).toEqual({ ok: true });
 });
 
-test("rejects a file over 5 MB", () => {
-  expect(validateApplication({ ...ok, file: { size: 5_242_881, head: pdf } })).toMatchObject({ ok: false, field: "file" });
+test("rejects a file over 4 MB", () => {
+  expect(validateApplication({ ...ok, file: { size: 4_194_305, head: pdf } })).toMatchObject({ ok: false, field: "file" });
 });
 
-test("accepts a file of exactly 5 MB", () => {
-  expect(validateApplication({ ...ok, file: { size: 5_242_880, head: pdf } })).toEqual({ ok: true });
+test("accepts a file of exactly 4 MB", () => {
+  expect(validateApplication({ ...ok, file: { size: 4_194_304, head: pdf } })).toEqual({ ok: true });
 });
 
 test("rejects a non-PDF even when it is renamed", () => {

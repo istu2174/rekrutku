@@ -190,7 +190,7 @@ create policy candidate_events_select on public.candidate_events for select
 -- ---------- storage & realtime ----------
 
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
-values ('cv', 'cv', false, 5242880, array['application/pdf'])
+values ('cv', 'cv', false, 4194304, array['application/pdf'])
 on conflict (id) do nothing;
 
 alter publication supabase_realtime add table public.candidate_events;
