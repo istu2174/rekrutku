@@ -1,0 +1,4 @@
+.superpowers
+.taste-skill
+.env*
+!.env.example
