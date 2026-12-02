@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { EMPLOYMENT_TYPES } from "./db-types";
+import { EMPLOYMENT_TYPES, GENDER_REQS } from "./db-types";
 
 const JobForm = z.object({
   title: z.string().trim().min(2, "Judul minimal 2 huruf.").max(100, "Judul maksimal 100 huruf."),
@@ -10,6 +10,7 @@ const JobForm = z.object({
     .array(z.string().trim().max(200, "Satu syarat maksimal 200 huruf."))
     .transform((rows) => rows.filter(Boolean))
     .pipe(z.array(z.string()).min(1, "Tulis minimal satu syarat.").max(15, "Maksimal 15 syarat.")),
+  gender_req: z.enum(GENDER_REQS, { message: "Pilih siapa yang boleh melamar." }),
 });
 
 export type JobInput = z.infer<typeof JobForm>;
@@ -22,6 +23,7 @@ export function parseJobForm(form: FormData): { ok: true; data: JobInput } | { o
     employment_type: form.get("employment_type") ?? "",
     description: form.get("description") ?? "",
     requirements: form.getAll("requirements").map(String),
+    gender_req: form.get("gender_req") || "semua",
   });
   if (parsed.success) return { ok: true, data: parsed.data };
   const errors: JobFormErrors = {};

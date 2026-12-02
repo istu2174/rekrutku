@@ -14,6 +14,14 @@ export type AiStatus = "analyzing" | "done" | "failed";
 export const EMPLOYMENT_TYPES = ["Penuh waktu", "Paruh waktu", "Kontrak", "Magang"] as const;
 export type EmploymentType = (typeof EMPLOYMENT_TYPES)[number];
 
+export const GENDER_REQS = ["semua", "perempuan", "laki-laki"] as const;
+export type GenderReq = (typeof GENDER_REQS)[number];
+export const GENDER_REQ_LABEL: Record<GenderReq, string> = {
+  semua: "Semua pelamar",
+  perempuan: "Khusus perempuan",
+  "laki-laki": "Khusus laki-laki",
+};
+
 export type Company = {
   id: string;
   name: string;
@@ -31,6 +39,7 @@ export type Job = {
   employment_type: EmploymentType;
   description: string;
   requirements: string[];
+  gender_req: GenderReq;
   status: "open" | "closed";
   created_at: string;
 };

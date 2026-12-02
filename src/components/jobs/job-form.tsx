@@ -4,7 +4,7 @@ import { useActionState, useState } from "react";
 import { Plus, X } from "lucide-react";
 import { Field, inputClass } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
-import { EMPLOYMENT_TYPES, type Job } from "@/lib/db-types";
+import { EMPLOYMENT_TYPES, GENDER_REQS, GENDER_REQ_LABEL, type Job } from "@/lib/db-types";
 import { saveJob, type JobFormState } from "@/app/app/lowongan/actions";
 
 export function JobForm({ job }: { job?: Job }) {
@@ -32,6 +32,19 @@ export function JobForm({ job }: { job?: Job }) {
           </select>
         </Field>
       </div>
+      <Field
+        label="Siapa yang boleh melamar"
+        error={e.gender_req}
+        hint="Pilih khusus perempuan atau laki-laki hanya kalau pekerjaannya memang menuntut itu."
+      >
+        <select name="gender_req" defaultValue={job?.gender_req ?? "semua"} className={inputClass}>
+          {GENDER_REQS.map((g) => (
+            <option key={g} value={g}>
+              {GENDER_REQ_LABEL[g]}
+            </option>
+          ))}
+        </select>
+      </Field>
       <Field label="Deskripsi pekerjaan" error={e.description}>
         <textarea name="description" defaultValue={job?.description} rows={5} className={inputClass} />
       </Field>

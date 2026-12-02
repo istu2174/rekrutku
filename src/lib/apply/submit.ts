@@ -1,8 +1,8 @@
 import { validateApplication } from "./validate";
 import { jakartaDay } from "../day";
-import type { QuotaResult } from "../db-types";
+import type { GenderReq, QuotaResult } from "../db-types";
 
-type JobRef = { id: string; company_id: string; status: "open" | "closed"; is_demo: boolean };
+type JobRef = { id: string; company_id: string; status: "open" | "closed"; is_demo: boolean; gender_req: GenderReq };
 
 export type SubmitDeps = {
   findJob: (slug: string) => Promise<JobRef | null>;
@@ -22,6 +22,7 @@ export type SubmitInput = {
   email: string;
   phone: string;
   consent: boolean;
+  gender?: string; // checked against the job's requirement, never stored
   file: { size: number; bytes: Uint8Array } | null;
   ipHash: string;
   caps: { company: number; demoCompany: number; global: number };
@@ -49,6 +50,8 @@ export async function submitApplication(deps: SubmitDeps, input: SubmitInput): P
     phone: input.phone,
     consent: input.consent,
     jobOpen: job.status === "open",
+    genderReq: job.gender_req,
+    gender: input.gender,
     file: input.file ? { size: input.file.size, head: input.file.bytes.subarray(0, 8) } : null,
   });
   if (!valid.ok) return { ok: false, status: 400, field: valid.field, message: valid.message };

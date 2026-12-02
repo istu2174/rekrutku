@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
-import { MapPin, Clock } from "lucide-react";
+import { MapPin, Clock, UserRound } from "lucide-react";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { GENDER_REQ_LABEL, type GenderReq } from "@/lib/db-types";
 import { ApplyForm } from "./apply-form";
 
 export const dynamic = "force-dynamic";
@@ -8,7 +9,7 @@ export const dynamic = "force-dynamic";
 async function loadJob(slug: string) {
   const { data } = await createAdminClient()
     .from("jobs")
-    .select("title, location, employment_type, description, requirements, status, companies(name)")
+    .select("title, location, employment_type, description, requirements, gender_req, status, companies(name)")
     .eq("slug", slug)
     .maybeSingle();
   return data;
@@ -37,6 +38,11 @@ export default async function ApplyPage({ params }: { params: Promise<{ slug: st
           <span className="inline-flex items-center gap-1">
             <Clock className="size-4" aria-hidden="true" /> {job.employment_type}
           </span>
+          {job.gender_req !== "semua" && (
+            <span className="inline-flex items-center gap-1">
+              <UserRound className="size-4" aria-hidden="true" /> {GENDER_REQ_LABEL[job.gender_req as GenderReq]}
+            </span>
+          )}
         </p>
         {job.description && <p className="mt-6 whitespace-pre-line">{job.description}</p>}
         <h2 className="font-wide mt-8 text-lg font-extrabold">Syarat</h2>
@@ -54,7 +60,7 @@ export default async function ApplyPage({ params }: { params: Promise<{ slug: st
           <>
             <h2 className="font-wide text-xl font-extrabold">Kirim lamaran</h2>
             <p className="mt-1 mb-5 text-sm text-dim">Tidak perlu membuat akun. CV kamu dibaca oleh AI untuk membantu HRD menyaring.</p>
-            <ApplyForm slug={slug} />
+            <ApplyForm slug={slug} genderReq={job.gender_req as GenderReq} />
           </>
         ) : (
           <>

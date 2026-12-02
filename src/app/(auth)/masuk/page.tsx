@@ -25,7 +25,7 @@ export default async function MasukPage({ searchParams }: { searchParams: Promis
       <p className="mt-6 text-sm">
         Belum punya akun?{" "}
         <Link href="/daftar" className="font-semibold text-cobalt underline underline-offset-4">
-          Daftar gratis
+          Daftar
         </Link>
       </p>
     </>

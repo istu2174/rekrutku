@@ -6,7 +6,7 @@ import { createAdminClient } from "@/lib/supabase/admin";
 import { summarizeJobs } from "@/lib/jobs";
 import { buttonClass } from "@/components/ui/button";
 import { ScoreBadge } from "@/components/ui/score-badge";
-import type { Job } from "@/lib/db-types";
+import { GENDER_REQ_LABEL, type GenderReq, type Job } from "@/lib/db-types";
 
 export const metadata = { title: "Lowongan · Rekrutku" };
 
@@ -55,6 +55,7 @@ export default async function Dashboard() {
                     <p className="mt-0.5 flex items-center gap-1 text-sm text-dim">
                       <MapPin className="size-3.5" aria-hidden="true" />
                       {job.location || "Lokasi belum diisi"} · {job.employment_type}
+                      {job.gender_req !== "semua" && ` · ${GENDER_REQ_LABEL[job.gender_req as GenderReq]}`}
                     </p>
                   </div>
                   <span

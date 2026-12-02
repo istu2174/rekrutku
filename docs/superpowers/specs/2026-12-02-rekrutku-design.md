@@ -129,3 +129,9 @@ Tabel (semua punya `created_at`):
 - Detail skema SQL, indeks, dan migrasi Supabase.
 - Cara membuat CV PDF fiktif untuk seed.
 - Isi landing di luar ketentuan bagian 6.1.
+
+## Amendment (2026-12-02, requested by Joji)
+
+- A job can be limited to women only or men only (`jobs.gender_req`: `semua` / `perempuan` / `laki-laki`), shown on the apply page and the dashboard.
+- For such a job, the applicant picks their gender on the form. The server rejects a mismatch with "Lowongan ini khusus pelamar …" before any quota or upload. The gender is not stored and is never sent to the AI; the AI keeps ignoring gender.
+- The cost FAQ answers: "Biayanya untuk langganan AI dan keperluan operasional web lainnya." No "gratis" wording anywhere.

@@ -1,7 +1,7 @@
 import { submitApplication, type SubmitDeps } from "./submit";
 
 const pdfBytes = new TextEncoder().encode("%PDF-1.7 isi cv");
-const openJob = { id: "job-1", company_id: "co-1", status: "open" as const, is_demo: false };
+const openJob = { id: "job-1", company_id: "co-1", status: "open" as const, is_demo: false, gender_req: "semua" as "semua" | "perempuan" | "laki-laki" };
 
 function deps(over: Partial<SubmitDeps> = {}) {
   const d = {
@@ -95,4 +95,20 @@ test("a validation error is returned before any lookup that costs quota", async 
   const r = await submitApplication(d, { ...input, consent: false });
   expect(r).toMatchObject({ ok: false, status: 400, field: "consent" });
   expect(d.quota).not.toHaveBeenCalled();
+});
+
+test("a gender mismatch on a women-only job gets 400 and spends no quota or storage", async () => {
+  const d = deps({ findJob: vi.fn(async () => ({ ...openJob, gender_req: "perempuan" as const })) });
+  const r = await submitApplication(d, { ...input, gender: "laki-laki" });
+  expect(r).toEqual({ ok: false, status: 400, field: "gender", message: "Lowongan ini khusus pelamar perempuan." });
+  expect(d.quota).not.toHaveBeenCalled();
+  expect(d.upload).not.toHaveBeenCalled();
+});
+
+test("the applicant's gender is checked but never stored", async () => {
+  const insert = vi.fn(async (_row: Record<string, unknown>) => ({ error: null }));
+  const d = deps({ insert, findJob: vi.fn(async () => ({ ...openJob, gender_req: "perempuan" as const })) });
+  await submitApplication(d, { ...input, gender: "perempuan" });
+  expect(insert).toHaveBeenCalledOnce();
+  expect(insert.mock.calls[0][0]).not.toHaveProperty("gender");
 });

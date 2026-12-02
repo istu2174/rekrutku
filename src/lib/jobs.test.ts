@@ -20,8 +20,19 @@ test("parseJobForm keeps non-empty requirement rows in order", () => {
   );
   expect(r).toEqual({
     ok: true,
-    data: { title: "Admin Gudang", location: "Palembang", employment_type: "Kontrak", description: "Mencatat stok", requirements: ["Teliti", "Bisa Excel"] },
+    data: { title: "Admin Gudang", location: "Palembang", employment_type: "Kontrak", description: "Mencatat stok", requirements: ["Teliti", "Bisa Excel"], gender_req: "semua" },
   });
+});
+
+test("parseJobForm keeps a gender requirement for women-only or men-only jobs", () => {
+  const r = parseJobForm(form([["title", "Terapis Spa"], ["employment_type", "Penuh waktu"], ["requirements", "Sabar"], ["gender_req", "perempuan"]]));
+  expect(r.ok && r.data.gender_req).toBe("perempuan");
+});
+
+test("parseJobForm rejects an unknown gender requirement", () => {
+  const r = parseJobForm(form([["title", "Kasir"], ["employment_type", "Kontrak"], ["requirements", "Ramah"], ["gender_req", "lainnya"]]));
+  expect(r.ok).toBe(false);
+  if (!r.ok) expect(r.errors.gender_req).toBeTruthy();
 });
 
 test("parseJobForm requires a title and at least one requirement", () => {

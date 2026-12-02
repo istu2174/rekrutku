@@ -63,8 +63,9 @@
       <h2>Data yang disimpan</h2>
       <ul>
         <li>Akun HRD: email, password (disimpan dalam bentuk hash oleh Supabase Auth), dan nama perusahaan.</li>
-        <li>Lowongan: judul, lokasi, tipe kerja, deskripsi, dan syarat.</li>
+        <li>Lowongan: judul, lokasi, tipe kerja, deskripsi, syarat, dan siapa yang boleh melamar (semua, khusus perempuan, atau khusus laki-laki).</li>
         <li>Pelamar: nama, email, nomor HP bila diisi, file CV PDF, hasil analisis AI, tahap rekrutmen, dan catatan HRD.</li>
+        <li>Jenis kelamin pelamar hanya ditanyakan untuk lowongan khusus perempuan atau laki-laki. Isinya dicocokkan dengan syarat lowongan lalu dibuang, tidak disimpan, dan tidak dikirim ke AI.</li>
         <li>Alamat IP pelamar tidak disimpan. Yang disimpan hanya hash-nya, untuk membatasi 3 lamaran per hari.</li>
       </ul>
       <h2>Siapa yang memproses CV</h2>

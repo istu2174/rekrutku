@@ -1,3 +1,5 @@
+import type { GenderReq } from "../db-types";
+
 // Vercel functions accept request bodies up to 4.5 MB, so the CV limit sits below that.
 export const MAX_CV_BYTES = 4_194_304;
 export const CV_TOO_BIG = "Ukuran CV maksimal 4 MB.";
@@ -9,11 +11,13 @@ export type ApplicationInput = {
   consent: boolean;
   file: { size: number; head: Uint8Array } | null;
   jobOpen: boolean;
+  genderReq?: GenderReq;
+  gender?: string;
 };
 
 export type ValidationResult =
   | { ok: true }
-  | { ok: false; field: "name" | "email" | "phone" | "consent" | "file" | "job"; message: string };
+  | { ok: false; field: "name" | "email" | "phone" | "consent" | "file" | "job" | "gender"; message: string };
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const PHONE = /^\+?[0-9 ()-]{8,20}$/;
@@ -25,6 +29,12 @@ function isPdf(head: Uint8Array) {
 
 export function validateApplication(input: ApplicationInput): ValidationResult {
   if (!input.jobOpen) return { ok: false, field: "job", message: "Lowongan ini sudah tidak menerima lamaran." };
+  if (input.genderReq && input.genderReq !== "semua") {
+    if (input.gender !== "perempuan" && input.gender !== "laki-laki")
+      return { ok: false, field: "gender", message: "Pilih jenis kelamin kamu." };
+    if (input.gender !== input.genderReq)
+      return { ok: false, field: "gender", message: `Lowongan ini khusus pelamar ${input.genderReq}.` };
+  }
   if (!input.name.trim()) return { ok: false, field: "name", message: "Nama wajib diisi." };
   if (input.name.trim().length > 100) return { ok: false, field: "name", message: "Nama maksimal 100 karakter." };
   if (!EMAIL.test(input.email.trim())) return { ok: false, field: "email", message: "Alamat email belum benar." };

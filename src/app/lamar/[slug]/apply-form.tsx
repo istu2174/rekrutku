@@ -7,10 +7,11 @@ import { CheckCircle2 } from "lucide-react";
 import { Field, inputClass } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
 import { CV_TOO_BIG, MAX_CV_BYTES } from "@/lib/apply/validate";
+import { GENDER_REQ_LABEL, type GenderReq } from "@/lib/db-types";
 
-type Errors = Partial<Record<"name" | "email" | "phone" | "file" | "consent" | "job" | "form", string>>;
+type Errors = Partial<Record<"name" | "email" | "phone" | "gender" | "file" | "consent" | "job" | "form", string>>;
 
-export function ApplyForm({ slug }: { slug: string }) {
+export function ApplyForm({ slug, genderReq }: { slug: string; genderReq: GenderReq }) {
   const router = useRouter();
   const [errors, setErrors] = useState<Errors>({});
   const [pending, setPending] = useState(false);
@@ -66,6 +67,17 @@ export function ApplyForm({ slug }: { slug: string }) {
       <Field label="Email" error={errors.email}>
         <input name="email" type="email" className={inputClass} autoComplete="email" required />
       </Field>
+      {genderReq !== "semua" && (
+        <Field label="Jenis kelamin" error={errors.gender} hint={`Lowongan ini ${GENDER_REQ_LABEL[genderReq].toLowerCase()}. Hanya dicek, tidak disimpan.`}>
+          <select name="gender" defaultValue="" className={inputClass} required>
+            <option value="" disabled>
+              Pilih
+            </option>
+            <option value="perempuan">Perempuan</option>
+            <option value="laki-laki">Laki-laki</option>
+          </select>
+        </Field>
+      )}
       <Field label="Nomor HP (opsional)" error={errors.phone}>
         <input name="phone" type="tel" inputMode="tel" className={inputClass} autoComplete="tel" />
       </Field>

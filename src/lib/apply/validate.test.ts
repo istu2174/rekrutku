@@ -47,3 +47,23 @@ test("rejects a phone number with letters", () => {
 test("accepts an empty optional phone", () => {
   expect(validateApplication({ ...ok, phone: "" })).toEqual({ ok: true });
 });
+
+test("a women-only job asks for the applicant's gender", () => {
+  expect(validateApplication({ ...ok, genderReq: "perempuan" })).toMatchObject({ ok: false, field: "gender", message: "Pilih jenis kelamin kamu." });
+});
+
+test("a women-only job refuses a male applicant", () => {
+  expect(validateApplication({ ...ok, genderReq: "perempuan", gender: "laki-laki" })).toMatchObject({
+    ok: false,
+    field: "gender",
+    message: "Lowongan ini khusus pelamar perempuan.",
+  });
+});
+
+test("a men-only job accepts a male applicant", () => {
+  expect(validateApplication({ ...ok, genderReq: "laki-laki", gender: "laki-laki" })).toEqual({ ok: true });
+});
+
+test("a job open to everyone ignores the gender field", () => {
+  expect(validateApplication({ ...ok, genderReq: "semua", gender: "apa saja" })).toEqual({ ok: true });
+});

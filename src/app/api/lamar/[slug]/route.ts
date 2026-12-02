@@ -31,10 +31,10 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ slu
   const result = await submitApplication(
     {
       findJob: async (s) => {
-        const { data } = await db.from("jobs").select("id, company_id, status, companies(is_demo)").eq("slug", s).maybeSingle();
+        const { data } = await db.from("jobs").select("id, company_id, status, gender_req, companies(is_demo)").eq("slug", s).maybeSingle();
         if (!data) return null;
         const co = data.companies as unknown as { is_demo: boolean } | null;
-        return { id: data.id, company_id: data.company_id, status: data.status, is_demo: Boolean(co?.is_demo) };
+        return { id: data.id, company_id: data.company_id, status: data.status, gender_req: data.gender_req, is_demo: Boolean(co?.is_demo) };
       },
       emailTaken: async (jobId, email) => {
         const { count } = await db
@@ -69,6 +69,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ slu
       email: String(form.get("email") ?? ""),
       phone: String(form.get("phone") ?? ""),
       consent: form.get("consent") === "on",
+      gender: String(form.get("gender") ?? ""),
       file: hasFile ? { size: file.size, bytes } : null,
       ipHash: hashIp(ip, env.IP_HASH_SALT),
       caps: { company: 30, demoCompany: 10, global: env.AI_DAILY_CAP },

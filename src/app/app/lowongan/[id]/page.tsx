@@ -8,6 +8,7 @@ import { Board } from "@/components/board/board";
 import { CopyLink } from "@/components/jobs/copy-link";
 import { buttonClass } from "@/components/ui/button";
 import { setJobStatus } from "../actions";
+import { GENDER_REQ_LABEL, type GenderReq } from "@/lib/db-types";
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +39,7 @@ export default async function JobBoardPage({
             <h1 className="font-wide text-3xl font-extrabold">{job.title}</h1>
             <p className="mt-1 text-sm text-dim">
               {candidates.length} pelamar · {job.location || "Lokasi belum diisi"} · {job.employment_type}
+              {job.gender_req !== "semua" && ` · ${GENDER_REQ_LABEL[job.gender_req as GenderReq]}`}
             </p>
           </div>
           <div className="flex flex-wrap gap-2">
