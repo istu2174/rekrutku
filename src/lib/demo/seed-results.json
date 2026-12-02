@@ -1,5 +1,381 @@
 {
   "companyName": "PT Contoh Maju",
-  "jobs": [],
-  "candidates": []
+  "jobs": [
+    {
+      "id": "5ed9a030-ed13-4dc7-b31b-9f56f1b7dbad",
+      "title": "Frontend Developer",
+      "slug": "frontend-developer-contohmaju",
+      "location": "Bandung (hybrid)",
+      "employment_type": "Penuh waktu",
+      "description": "Kami toko perlengkapan rumah tangga yang berjualan lewat web sendiri dan marketplace. Kamu akan membangun dan merawat toko online serta dashboard internal untuk tim gudang dan CS.",
+      "requirements": [
+        "Minimal 2 tahun pengalaman React atau Next.js",
+        "Paham TypeScript",
+        "Bisa membuat UI responsif dari desain Figma",
+        "Terbiasa dengan Git dan code review",
+        "Nilai plus: pengalaman dengan Supabase atau Firebase"
+      ]
+    },
+    {
+      "id": "c882cf8e-b97b-408f-8c1a-606c5b4f053b",
+      "title": "Admin Gudang",
+      "slug": "admin-gudang-contohmaju",
+      "location": "Bekasi",
+      "employment_type": "Penuh waktu",
+      "description": "Mencatat barang masuk dan keluar di gudang utama, mencocokkan stok fisik dengan sistem, dan menyiapkan laporan stok mingguan untuk tim pembelian.",
+      "requirements": [
+        "Minimal 1 tahun pengalaman administrasi gudang atau logistik",
+        "Mahir Microsoft Excel (VLOOKUP, pivot table)",
+        "Teliti dalam pencatatan stok masuk dan keluar",
+        "Pendidikan minimal SMA/SMK",
+        "Bersedia kerja shift"
+      ]
+    }
+  ],
+  "candidates": [
+    {
+      "job_id": "5ed9a030-ed13-4dc7-b31b-9f56f1b7dbad",
+      "name": "Rizky Pratama",
+      "email": "rizky.pratama@contoh.example",
+      "phone": "0812-0000-0101",
+      "cv_path": "seed/1.pdf",
+      "stage": "interview",
+      "age_hours": 150,
+      "score": 82,
+      "summary": "4 dari 5 syarat lowongan terlihat di CV.",
+      "strengths": [
+        "Minimal 2 tahun pengalaman React atau Next.js",
+        "Paham TypeScript",
+        "Bisa membuat UI responsif dari desain Figma",
+        "Terbiasa dengan Git dan code review"
+      ],
+      "gaps": [
+        "Nilai plus: pengalaman dengan Supabase atau Firebase"
+      ],
+      "skills": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "responsif",
+        "desain",
+        "Figma",
+        "Git",
+        "code",
+        "review",
+        "Supabase"
+      ],
+      "years_experience": null
+    },
+    {
+      "job_id": "5ed9a030-ed13-4dc7-b31b-9f56f1b7dbad",
+      "name": "Ayu Lestari",
+      "email": "ayu.lestari@contoh.example",
+      "phone": "0812-0000-0102",
+      "cv_path": "seed/2.pdf",
+      "stage": "disaring",
+      "age_hours": 96,
+      "score": 69,
+      "summary": "3 dari 5 syarat lowongan terlihat di CV.",
+      "strengths": [
+        "Minimal 2 tahun pengalaman React atau Next.js",
+        "Paham TypeScript",
+        "Bisa membuat UI responsif dari desain Figma"
+      ],
+      "gaps": [
+        "Terbiasa dengan Git dan code review",
+        "Nilai plus: pengalaman dengan Supabase atau Firebase"
+      ],
+      "skills": [
+        "React",
+        "TypeScript",
+        "membuat",
+        "desain",
+        "Figma",
+        "Git"
+      ],
+      "years_experience": null
+    },
+    {
+      "job_id": "5ed9a030-ed13-4dc7-b31b-9f56f1b7dbad",
+      "name": "Dimas Saputra",
+      "email": "dimas.saputra@contoh.example",
+      "phone": "0812-0000-0103",
+      "cv_path": "seed/3.pdf",
+      "stage": "baru",
+      "age_hours": 30,
+      "score": 43,
+      "summary": "1 dari 5 syarat lowongan terlihat di CV.",
+      "strengths": [
+        "Minimal 2 tahun pengalaman React atau Next.js"
+      ],
+      "gaps": [
+        "Paham TypeScript",
+        "Bisa membuat UI responsif dari desain Figma",
+        "Terbiasa dengan Git dan code review",
+        "Nilai plus: pengalaman dengan Supabase atau Firebase"
+      ],
+      "skills": [
+        "React",
+        "membuat"
+      ],
+      "years_experience": null
+    },
+    {
+      "job_id": "5ed9a030-ed13-4dc7-b31b-9f56f1b7dbad",
+      "name": "Nadia Putri",
+      "email": "nadia.putri@contoh.example",
+      "phone": "0812-0000-0104",
+      "cv_path": "seed/4.pdf",
+      "stage": "baru",
+      "age_hours": 8,
+      "score": 56,
+      "summary": "2 dari 5 syarat lowongan terlihat di CV.",
+      "strengths": [
+        "Minimal 2 tahun pengalaman React atau Next.js",
+        "Paham TypeScript"
+      ],
+      "gaps": [
+        "Bisa membuat UI responsif dari desain Figma",
+        "Terbiasa dengan Git dan code review",
+        "Nilai plus: pengalaman dengan Supabase atau Firebase"
+      ],
+      "skills": [
+        "React",
+        "TypeScript",
+        "Git"
+      ],
+      "years_experience": null
+    },
+    {
+      "job_id": "5ed9a030-ed13-4dc7-b31b-9f56f1b7dbad",
+      "name": "Yohanes Sitorus",
+      "email": "yohanes.sitorus@contoh.example",
+      "phone": "0812-0000-0105",
+      "cv_path": "seed/5.pdf",
+      "stage": "ditolak",
+      "age_hours": 190,
+      "score": 30,
+      "summary": "0 dari 5 syarat lowongan terlihat di CV.",
+      "strengths": [],
+      "gaps": [
+        "Minimal 2 tahun pengalaman React atau Next.js",
+        "Paham TypeScript",
+        "Bisa membuat UI responsif dari desain Figma",
+        "Terbiasa dengan Git dan code review"
+      ],
+      "skills": [
+        "membuat",
+        "Git"
+      ],
+      "years_experience": null
+    },
+    {
+      "job_id": "5ed9a030-ed13-4dc7-b31b-9f56f1b7dbad",
+      "name": "Siti Rahmawati",
+      "email": "siti.rahmawati@contoh.example",
+      "phone": "0812-0000-0106",
+      "cv_path": "seed/6.pdf",
+      "stage": "baru",
+      "age_hours": 54,
+      "score": 43,
+      "summary": "1 dari 5 syarat lowongan terlihat di CV.",
+      "strengths": [
+        "Bisa membuat UI responsif dari desain Figma"
+      ],
+      "gaps": [
+        "Minimal 2 tahun pengalaman React atau Next.js",
+        "Paham TypeScript",
+        "Terbiasa dengan Git dan code review",
+        "Nilai plus: pengalaman dengan Supabase atau Firebase"
+      ],
+      "skills": [
+        "desain",
+        "Figma"
+      ],
+      "years_experience": null
+    },
+    {
+      "job_id": "5ed9a030-ed13-4dc7-b31b-9f56f1b7dbad",
+      "name": "Made Wirawan",
+      "email": "made.wirawan@contoh.example",
+      "phone": "0812-0000-0107",
+      "cv_path": "seed/7.pdf",
+      "stage": "baru",
+      "age_hours": 3,
+      "score": 69,
+      "summary": "3 dari 5 syarat lowongan terlihat di CV.",
+      "strengths": [
+        "Minimal 2 tahun pengalaman React atau Next.js",
+        "Paham TypeScript",
+        "Bisa membuat UI responsif dari desain Figma"
+      ],
+      "gaps": [
+        "Terbiasa dengan Git dan code review",
+        "Nilai plus: pengalaman dengan Supabase atau Firebase"
+      ],
+      "skills": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "membuat",
+        "responsif",
+        "desain",
+        "Figma",
+        "Git",
+        "Firebase"
+      ],
+      "years_experience": null
+    },
+    {
+      "job_id": "c882cf8e-b97b-408f-8c1a-606c5b4f053b",
+      "name": "Agus Setiawan",
+      "email": "agus.setiawan@contoh.example",
+      "phone": "0812-0000-0108",
+      "cv_path": "seed/8.pdf",
+      "stage": "interview",
+      "age_hours": 120,
+      "score": 82,
+      "summary": "4 dari 5 syarat lowongan terlihat di CV.",
+      "strengths": [
+        "Mahir Microsoft Excel (VLOOKUP, pivot table)",
+        "Teliti dalam pencatatan stok masuk dan keluar",
+        "Pendidikan minimal SMA/SMK",
+        "Bersedia kerja shift"
+      ],
+      "gaps": [
+        "Minimal 1 tahun pengalaman administrasi gudang atau logistik"
+      ],
+      "skills": [
+        "gudang",
+        "Microsoft",
+        "Excel",
+        "VLOOKUP",
+        "pivot",
+        "table",
+        "stok",
+        "masuk",
+        "keluar",
+        "Pendidikan"
+      ],
+      "years_experience": null
+    },
+    {
+      "job_id": "c882cf8e-b97b-408f-8c1a-606c5b4f053b",
+      "name": "Fitri Handayani",
+      "email": "fitri.handayani@contoh.example",
+      "phone": "0812-0000-0109",
+      "cv_path": "seed/9.pdf",
+      "stage": "disaring",
+      "age_hours": 72,
+      "score": 82,
+      "summary": "4 dari 5 syarat lowongan terlihat di CV.",
+      "strengths": [
+        "Minimal 1 tahun pengalaman administrasi gudang atau logistik",
+        "Mahir Microsoft Excel (VLOOKUP, pivot table)",
+        "Pendidikan minimal SMA/SMK",
+        "Bersedia kerja shift"
+      ],
+      "gaps": [
+        "Teliti dalam pencatatan stok masuk dan keluar"
+      ],
+      "skills": [
+        "administrasi",
+        "logistik",
+        "Microsoft",
+        "Excel",
+        "VLOOKUP",
+        "Pendidikan",
+        "SMK",
+        "shift"
+      ],
+      "years_experience": null
+    },
+    {
+      "job_id": "c882cf8e-b97b-408f-8c1a-606c5b4f053b",
+      "name": "Bayu Nugroho",
+      "email": "bayu.nugroho@contoh.example",
+      "phone": "0812-0000-0110",
+      "cv_path": "seed/10.pdf",
+      "stage": "baru",
+      "age_hours": 20,
+      "score": 56,
+      "summary": "2 dari 5 syarat lowongan terlihat di CV.",
+      "strengths": [
+        "Pendidikan minimal SMA/SMK",
+        "Bersedia kerja shift"
+      ],
+      "gaps": [
+        "Minimal 1 tahun pengalaman administrasi gudang atau logistik",
+        "Mahir Microsoft Excel (VLOOKUP, pivot table)",
+        "Teliti dalam pencatatan stok masuk dan keluar"
+      ],
+      "skills": [
+        "Microsoft",
+        "Excel",
+        "stok",
+        "Pendidikan",
+        "SMA",
+        "shift"
+      ],
+      "years_experience": null
+    },
+    {
+      "job_id": "c882cf8e-b97b-408f-8c1a-606c5b4f053b",
+      "name": "Lina Marlina",
+      "email": "lina.marlina@contoh.example",
+      "phone": "0812-0000-0111",
+      "cv_path": "seed/11.pdf",
+      "stage": "baru",
+      "age_hours": 6,
+      "score": 69,
+      "summary": "3 dari 5 syarat lowongan terlihat di CV.",
+      "strengths": [
+        "Minimal 1 tahun pengalaman administrasi gudang atau logistik",
+        "Teliti dalam pencatatan stok masuk dan keluar",
+        "Pendidikan minimal SMA/SMK"
+      ],
+      "gaps": [
+        "Mahir Microsoft Excel (VLOOKUP, pivot table)",
+        "Bersedia kerja shift"
+      ],
+      "skills": [
+        "gudang",
+        "logistik",
+        "Microsoft",
+        "Excel",
+        "pencatatan",
+        "stok",
+        "masuk",
+        "Pendidikan",
+        "SMK"
+      ],
+      "years_experience": null
+    },
+    {
+      "job_id": "c882cf8e-b97b-408f-8c1a-606c5b4f053b",
+      "name": "Hendra Gunawan",
+      "email": "hendra.gunawan@contoh.example",
+      "phone": "0812-0000-0112",
+      "cv_path": "seed/12.pdf",
+      "stage": "ditolak",
+      "age_hours": 170,
+      "score": 43,
+      "summary": "1 dari 5 syarat lowongan terlihat di CV.",
+      "strengths": [
+        "Pendidikan minimal SMA/SMK"
+      ],
+      "gaps": [
+        "Minimal 1 tahun pengalaman administrasi gudang atau logistik",
+        "Mahir Microsoft Excel (VLOOKUP, pivot table)",
+        "Teliti dalam pencatatan stok masuk dan keluar",
+        "Bersedia kerja shift"
+      ],
+      "skills": [
+        "administrasi",
+        "Pendidikan",
+        "SMA"
+      ],
+      "years_experience": null
+    }
+  ]
 }

@@ -3,6 +3,8 @@ import Anthropic from "@anthropic-ai/sdk";
 import { betaZodOutputFormat } from "@anthropic-ai/sdk/helpers/beta/zod";
 import { AnalysisSchema, normalize, type Analysis } from "./schema";
 import { SYSTEM_PROMPT, jobPrompt } from "./prompt";
+import { simulateAnalysis } from "./simulate";
+import { extractText } from "unpdf";
 
 export const MODEL = "claude-opus-5-5";
 
@@ -12,7 +14,19 @@ export async function analyzeCv(args: {
   pdf: Uint8Array;
   job: { title: string; description: string; requirements: string[] };
   client?: Anthropic;
+  mode?: "claude" | "simulasi";
 }): Promise<AnalyzeResult> {
+  // Claude runs only with AI_MODE=claude (needs API credit); otherwise score locally from the PDF text.
+  const mode = args.mode ?? (process.env.AI_MODE === "claude" ? "claude" : "simulasi");
+  if (mode === "simulasi") {
+    try {
+      const { text } = await extractText(new Uint8Array(args.pdf), { mergePages: true });
+      return { ok: true, analysis: normalize(simulateAnalysis(text, args.job)) };
+    } catch (err) {
+      console.error("analyzeCv (simulasi) failed:", err instanceof Error ? err.message : err);
+      return { ok: false, error: "CV tidak bisa dibaca. Pastikan file PDF tidak rusak atau terkunci." };
+    }
+  }
   const client = args.client ?? new Anthropic();
   try {
     const res = await client.beta.messages.parse({
