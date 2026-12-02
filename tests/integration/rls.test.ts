@@ -1,9 +1,10 @@
 // Runs against the real Supabase project in .env.local; skipped when it is not configured.
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { loadEnvConfig } from "@next/env";
 import { randomUUID } from "node:crypto";
+import { existsSync } from "node:fs";
 
-loadEnvConfig(process.cwd());
+// @next/env skips .env.local when NODE_ENV=test, so load it directly.
+if (existsSync(".env.local")) process.loadEnvFile(".env.local");
 const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 const serviceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
