@@ -1,26 +1,71 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --color-paper: #f3f5ff;
+  --color-panel: #ffffff;
+  --color-ink: #0b1033;
+  --color-cobalt: #2140ff;
+  --color-cobalt-soft: #4c66ff;
+  --color-lime: #c6f432;
+  --color-lime-soft: #f7fde6;
+  --color-sky: #86d8ff;
+  --color-mist: #e3e7f5;
+  --color-dim: #5a6088;
+  --color-danger: #d92d20;
+
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, monospace;
+
+  --radius-block: 10px;
+  --shadow-block: 3px 3px 0 #0b1033;
+  --shadow-block-hover: 5px 5px 0 #0b1033;
+  --shadow-block-press: 1px 1px 0 #0b1033;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+@utility font-wide {
+  font-stretch: 125%;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+@utility label-mono {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-dim);
+}
+
+/* One block style for cards, panels and inputs. */
+@utility block-box {
+  background: var(--color-panel);
+  border: 2px solid var(--color-ink);
+  border-radius: var(--radius-block);
+  box-shadow: var(--shadow-block);
+}
+
+html {
+  background: var(--color-paper);
+  color: var(--color-ink);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-cobalt);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
