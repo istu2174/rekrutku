@@ -40,3 +40,8 @@ test("years of experience is the largest 'N tahun' in the CV, skills are the mat
   expect(a.years_experience).toBe(4);
   expect(a.skills).toEqual(expect.arrayContaining(["React", "TypeScript", "Git"]));
 });
+
+test("a 'Nilai plus: X atau Y' requirement is met when the CV shows one of the options", () => {
+  const a = simulateAnalysis(cv("Membangun dashboard dengan Supabase."), { ...job, requirements: ["Nilai plus: pengalaman dengan Supabase atau Firebase"] });
+  expect(a.strengths).toEqual(["Nilai plus: pengalaman dengan Supabase atau Firebase"]);
+});

@@ -3,7 +3,7 @@ import type { Analysis } from "./schema";
 // Free stand-in for the AI while the demo runs without API credit (AI_MODE=simulasi):
 // a requirement counts as met when at least half of its keywords appear as whole words in the CV.
 const FILLER = new Set(
-  "minimal maksimal tahun bulan pengalaman paham memahami menguasai mampu bisa dapat memiliki punya terbiasa siap bersedia baik dengan dan atau untuk yang dalam pada dari serta lebih kerja bekerja diutamakan".split(" "),
+  "minimal maksimal tahun bulan pengalaman paham memahami menguasai mampu bisa dapat memiliki punya terbiasa siap bersedia baik dengan dan atau untuk yang dalam pada dari serta lebih kerja bekerja diutamakan nilai plus".split(" "),
 );
 
 function words(text: string): string[] {

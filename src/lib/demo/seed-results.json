@@ -41,17 +41,15 @@
       "cv_path": "seed/1.pdf",
       "stage": "interview",
       "age_hours": 150,
-      "score": 82,
-      "summary": "4 dari 5 syarat lowongan terlihat di CV.",
+      "score": 95,
+      "summary": "5 dari 5 syarat lowongan terlihat di CV.",
       "strengths": [
         "Minimal 2 tahun pengalaman React atau Next.js",
         "Paham TypeScript",
         "Bisa membuat UI responsif dari desain Figma",
         "Terbiasa dengan Git dan code review"
       ],
-      "gaps": [
-        "Nilai plus: pengalaman dengan Supabase atau Firebase"
-      ],
+      "gaps": [],
       "skills": [
         "React",
         "Next.js",
@@ -202,16 +200,16 @@
       "cv_path": "seed/7.pdf",
       "stage": "baru",
       "age_hours": 3,
-      "score": 69,
-      "summary": "3 dari 5 syarat lowongan terlihat di CV.",
+      "score": 82,
+      "summary": "4 dari 5 syarat lowongan terlihat di CV.",
       "strengths": [
         "Minimal 2 tahun pengalaman React atau Next.js",
         "Paham TypeScript",
-        "Bisa membuat UI responsif dari desain Figma"
+        "Bisa membuat UI responsif dari desain Figma",
+        "Nilai plus: pengalaman dengan Supabase atau Firebase"
       ],
       "gaps": [
-        "Terbiasa dengan Git dan code review",
-        "Nilai plus: pengalaman dengan Supabase atau Firebase"
+        "Terbiasa dengan Git dan code review"
       ],
       "skills": [
         "React",
