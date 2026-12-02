@@ -1,0 +1,76 @@
+{
+ "start": "2026-12-02T11:32:02.242Z",
+ "round": 0,
+ "idle": 0,
+ "errors": 0,
+ "status": "active",
+ "history": [
+  {
+   "at": "2026-12-02T11:33:14.840Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "block",
+   "reason": "a build is active in D:\\agent ai\\rekrutku, but no page was found in D:\\agent ai\\rekrutku, so nothing was checked. If you are stopping to ask the user something,",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-02T11:33:18.304Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no page was found in D:\\agent ai\\rekrutku; told once, stop allowed",
+   "stopHookActive": true
+  },
+  {
+   "at": "2026-12-02T11:35:45.948Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no page was found in D:\\agent ai\\rekrutku; told once, stop allowed",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-02T11:37:13.124Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no page was found in D:\\agent ai\\rekrutku; told once, stop allowed",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-02T11:39:09.519Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no page was found in D:\\agent ai\\rekrutku; told once, stop allowed",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-02T11:39:44.716Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no page was found in D:\\agent ai\\rekrutku; told once, stop allowed",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-02T11:45:10.009Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no page was found in D:\\agent ai\\rekrutku; told once, stop allowed",
+   "stopHookActive": false
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "dir": "D:\\agent ai\\rekrutku",
+  "kind": "software",
+  "start": "2026-12-02T11:32:02.242Z",
+  "by": "start.mjs"
+ },
+ "setupTold": true,
+ "session": "6c2f4445-5942-4d1e-8ca0-c21638fa68b5",
+ "at": "2026-12-02T11:33:14.841Z"
+}
