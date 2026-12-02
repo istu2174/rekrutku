@@ -40,6 +40,8 @@ export async function analyzeCv(args: {
     if (!res.parsed_output) return { ok: false, error: "Jawaban AI tidak sesuai format." };
     return { ok: true, analysis: normalize(res.parsed_output) };
   } catch (err) {
+    // The raw API message stays in server logs; applicants only see the short text.
+    console.error("analyzeCv failed:", err instanceof Error ? err.message : err);
     if (err instanceof Anthropic.APIError) return { ok: false, error: `Gagal memanggil AI (${err.status ?? "jaringan"}).` };
     return { ok: false, error: "Terjadi kesalahan saat menganalisis CV." };
   }
