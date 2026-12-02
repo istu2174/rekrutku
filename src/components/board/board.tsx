@@ -117,6 +117,7 @@ export function Board({ companyId, initial }: { companyId: string; initial: Boar
             setOpenId(null);
             setList((l) => l.filter((c) => c.id !== open.id));
           }}
+          onNotesSaved={(notes) => setList((l) => l.map((c) => (c.id === open.id ? { ...c, notes } : c)))}
         />
       )}
     </div>

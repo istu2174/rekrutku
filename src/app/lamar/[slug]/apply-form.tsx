@@ -6,6 +6,7 @@ import { useRouter } from "next/navigation";
 import { CheckCircle2 } from "lucide-react";
 import { Field, inputClass } from "@/components/ui/field";
 import { Button } from "@/components/ui/button";
+import { CV_TOO_BIG, MAX_CV_BYTES } from "@/lib/apply/validate";
 
 type Errors = Partial<Record<"name" | "email" | "phone" | "file" | "consent" | "job" | "form", string>>;
 
@@ -20,7 +21,18 @@ export function ApplyForm({ slug }: { slug: string }) {
     setPending(true);
     setErrors({});
     try {
-      const res = await fetch(`/api/lamar/${slug}`, { method: "POST", body: new FormData(ev.currentTarget) });
+      const data = new FormData(ev.currentTarget);
+      const cv = data.get("cv");
+      // Vercel rejects bodies over 4.5 MB with a bare 413 before our route runs, so check here first.
+      if (cv instanceof File && cv.size > MAX_CV_BYTES) {
+        setErrors({ file: CV_TOO_BIG });
+        return;
+      }
+      const res = await fetch(`/api/lamar/${slug}`, { method: "POST", body: data });
+      if (res.status === 413) {
+        setErrors({ file: CV_TOO_BIG });
+        return;
+      }
       const body = await res.json().catch(() => ({}));
       if (res.ok && body.ok) {
         if (body.resultToken) router.push(`/hasil/${body.resultToken}`);

@@ -24,7 +24,7 @@ export async function POST(req: NextRequest, { params }: { params: Promise<{ slu
   }
   const file = form.get("cv");
   const hasFile = file instanceof File && file.size > 0;
-  // Read at most a little over the limit so a huge upload is rejected without buffering it all.
+  // formData() has already buffered the body; an oversized file is just not copied again.
   const bytes = hasFile && file.size <= MAX_CV_BYTES ? new Uint8Array(await file.arrayBuffer()) : new Uint8Array(8);
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
 

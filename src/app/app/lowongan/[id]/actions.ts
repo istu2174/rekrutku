@@ -4,6 +4,7 @@ import { revalidatePath } from "next/cache";
 import { getMyCompany } from "@/lib/company";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { STAGES, type Stage } from "@/lib/db-types";
+import { cvPathOk, deleteRefusal } from "@/lib/candidate-guards";
 
 type Result = { ok: true } | { ok: false; message: string };
 
@@ -41,10 +42,11 @@ export async function saveNotes(id: string, notes: string): Promise<Result> {
 export async function deleteCandidate(id: string): Promise<Result> {
   const owned = await ownedCandidate(id);
   if (!owned) return { ok: false, message: "Kandidat tidak ditemukan." };
-  if (owned.c.is_seed) return { ok: false, message: "Kandidat contoh di akun demo tidak bisa dihapus." };
+  const refusal = deleteRefusal(owned.company);
+  if (refusal) return { ok: false, message: refusal };
   const { error } = await owned.db.from("candidates").delete().eq("id", id);
   if (error) return { ok: false, message: "Gagal menghapus kandidat." };
-  await owned.db.storage.from("cv").remove([owned.c.cv_path]);
+  if (cvPathOk(owned.c)) await owned.db.storage.from("cv").remove([owned.c.cv_path]);
   await notify(owned.db, owned.company.id, id, "deleted");
   revalidatePath(`/app/lowongan/${owned.c.job_id}`);
   return { ok: true };

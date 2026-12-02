@@ -4,6 +4,7 @@ import { getMyCompany } from "@/lib/company";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { runAnalysis } from "@/lib/apply/run-analysis";
 import { jakartaDay } from "@/lib/day";
+import { canReanalyze } from "@/lib/candidate-guards";
 
 export const maxDuration = 300;
 
@@ -12,8 +13,14 @@ export async function POST(_: Request, { params }: { params: Promise<{ id: strin
   const { id } = await params;
   const company = await getMyCompany();
   const db = createAdminClient();
-  const { data: c } = await db.from("candidates").select("id, company_id").eq("id", id).maybeSingle();
+  const { data: c } = await db
+    .from("candidates")
+    .select("id, company_id, ai_status, created_at, updated_at")
+    .eq("id", id)
+    .maybeSingle();
   if (!c || c.company_id !== company.id) return NextResponse.json({ message: "Kandidat tidak ditemukan." }, { status: 404 });
+  if (!canReanalyze(c, new Date()))
+    return NextResponse.json({ message: "Analisis ulang hanya untuk analisis yang gagal." }, { status: 409 });
 
   const { data: quota } = await db.rpc("consume_quota", {
     p_ip_hash: null,

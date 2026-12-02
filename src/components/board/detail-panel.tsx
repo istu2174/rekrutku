@@ -16,12 +16,14 @@ export function DetailPanel({
   onClose,
   onMove,
   onDeleted,
+  onNotesSaved,
 }: {
   c: BoardCandidate;
   status: AiStatus;
   onClose: () => void;
   onMove: (stage: Stage) => void;
   onDeleted: () => void;
+  onNotesSaved: (notes: string) => void;
 }) {
   const { show } = useToast();
   const [pending, start] = useTransition();
@@ -146,6 +148,7 @@ export function DetailPanel({
               notes !== c.notes &&
               start(async () => {
                 const r = await saveNotes(c.id, notes);
+                if (r.ok) onNotesSaved(notes);
                 show(r.ok ? "Catatan disimpan" : r.message, r.ok ? "ok" : "error");
               })
             }
@@ -156,7 +159,8 @@ export function DetailPanel({
           />
         </label>
 
-        {!c.isSeed && (
+        {/* Every demo row is a seed or masked: the shared demo login deletes nothing. */}
+        {!c.isSeed && c.canViewCv && (
           <button
             type="button"
             disabled={pending}

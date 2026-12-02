@@ -73,7 +73,7 @@ export function ResultView({ token }: { token: string }) {
             </div>
           </div>
         ) : data.ai_status === "failed" ? (
-          <p>{data.ai_error ?? "AI tidak bisa membaca CV ini."} Coba kirim ulang dengan PDF lain.</p>
+          <p>{data.ai_error ?? "AI tidak bisa membaca CV ini."} Untuk mencoba lagi, kirim PDF lain dengan email yang berbeda.</p>
         ) : (
           <>
             <div className="flex items-center gap-5">

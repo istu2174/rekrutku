@@ -86,6 +86,28 @@ describe.skipIf(!configured)("row level security", () => {
     expect(data?.map((r) => r.id)).not.toContain(visitorCand);
   });
 
+  test("the demo user cannot rewrite cv_path or score on a seed row", async () => {
+    await userDemo.from("candidates").update({ cv_path: `${companies[2]}/${visitorCand}.pdf`, score: 100 }).eq("id", seedCand);
+    const { data } = await admin.from("candidates").select("cv_path, score").eq("id", seedCand).single();
+    expect(data?.cv_path).toBe(`${companies[2]}/x.pdf`);
+    expect(data?.score).toBeNull();
+  });
+
+  test("a company cannot write its own candidates directly, only through the server", async () => {
+    await userA.from("candidates").update({ stage: "diterima" }).eq("id", candA);
+    await userA.from("candidates").delete().eq("id", candA);
+    const { data } = await admin.from("candidates").select("stage").eq("id", candA).single();
+    expect(data?.stage).toBe("baru");
+  });
+
+  test("a job owner cannot change a job's slug", async () => {
+    const { data: job } = await admin.from("jobs").select("id, slug").eq("company_id", companies[0]).single();
+    const { error } = await userA.from("jobs").update({ slug: `ganti-${run}` }).eq("id", job!.id);
+    expect(error).not.toBeNull();
+    const { data: after } = await admin.from("jobs").select("slug").eq("id", job!.id).single();
+    expect(after?.slug).toBe(job!.slug);
+  });
+
   test("anonymous clients cannot insert candidates", async () => {
     const anon = createClient(url!, anonKey!, { auth: { persistSession: false } });
     const { error } = await anon.from("candidates").insert({ company_id: companies[0], job_id: randomUUID(), name: "x", email: "x@x.id", cv_path: "x" });
